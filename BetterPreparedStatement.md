@@ -1,8 +1,8 @@
 #####:named parameters!!
 ```java
-String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
+String select = "SELECT * FROM test_bean WHERE test_key = :key";
 try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, select)){
-    bps.setLong("test_key", 123L);
+    bps.setLong("key", 123L);
     ...
 }
 ```
@@ -10,9 +10,9 @@ try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, sel
 ```java
 //JDBC
 if(foo != null){
-    ps.setLong("foo", foo);
+    ps.setLong(1, foo);
 } else {
-    ps.setNull("foo", Types.BIGINT);
+    ps.setNull(1, Types.BIGINT);
 }
 
 //BPS
