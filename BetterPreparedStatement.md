@@ -1,7 +1,7 @@
 #####:named parameters!!
 ```java
 String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
-try(BetterPreparedStatement bps = BetterPreparedStatement(connection, select)){
+try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, select)){
     bps.setLong("test_key", 123L);
     ...
 }
@@ -39,7 +39,7 @@ bps.setArray("keys", keys);
 ```java
 List<Long> keys = Arrays.asList(1L, 2L, 3L);
 String select = "SELECT * FROM test_bean WHERE test_key IN (:keys)";
-try(BetterPreparedStatement bps = BetterPreparedStatement(connection, select)){
+try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, select)){
     bps.setArray("test_key", keys);//not really an array behind the scenes
     ...
 }
