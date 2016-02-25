@@ -42,7 +42,7 @@ Database drivers like Postgres can use JDBC arrays to easily marry the PreparedS
 List<Long> keys = Arrays.asList(1L, 2L, 3L);
 String select = "SELECT * FROM test_bean WHERE test_key IN (:keys)";
 try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, select, false, true)){
-    bps.setArray("test_key", keys);//not really an array behind the scenes
+    bps.setArray("test_key", keys);//not really using a JDBC array behind the scenes
     ...
 }
 ```
