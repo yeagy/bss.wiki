@@ -37,7 +37,7 @@ ps.setArray(1, array);
 bps.setArray("keys", keys);
 ```
 #####IN clause support with array simulation!!!
-Databases like Postgres can use arrays to easily marry the PreparedStatement and the IN clause. But for databases like MySQL which don't support arrays, you are forced to expand the parameter tokens with the number of elements present, and then set them all individually. BPS can do this all for you by hijacking the setArray methods.
+Database drivers like Postgres can use JDBC arrays to easily marry the PreparedStatement and the IN clause. But for database drivers like MySQL which don't support JDBC arrays, you are forced to expand the parameter tokens with the number of elements present, and then set them all individually. BPS can do this all for you by hijacking the setArray methods.
 ```java
 List<Long> keys = Arrays.asList(1L, 2L, 3L);
 String select = "SELECT * FROM test_bean WHERE test_key IN (:keys)";
