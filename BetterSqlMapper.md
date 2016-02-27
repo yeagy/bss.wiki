@@ -24,6 +24,17 @@ sqlMapper.delete(connection, result);
 result = sqlMapper.find(connection, result.getTestKey(), TestBean.class);
 assertNull(result);
 ```
+
+Additionally there is a fluent select API to allow you to use any query and have the results automagically map to a POJO for you. You just have to supply the query, and (maybe) bind your parameters. This allows more than vanilla CRUD but without adding a super complicated query API. The statement is arbitrary, as long as the result set columns match your POJO.
+
+```java
+String select = "SELECT * FROM test_bean WHERE some_dtm < :dtm";
+List<TestBean> beanList = sqlMapper.select(select, TestBean.class)
+    .bind(ps -> ps.setTimestamp("dtm", Instant.now()))
+    .list(connection);
+assertThat(beanList, not(empty()));
+```
+
 Example table (postgres syntax):
 ``` sql
 CREATE TABLE test_bean (
@@ -33,6 +44,7 @@ CREATE TABLE test_bean (
   some_dtm    TIMESTAMP
 );
 ```
+
 Example POJO:
 ``` java
 import java.sql.Timestamp;
@@ -56,6 +68,7 @@ public class TestBean {
     public Timestamp getSomeDtm() { return someDtm; }
 }
 ```
+
 Annotation example:
 ``` java
 import java.sql.Timestamp;
