@@ -28,7 +28,7 @@ Example POJO:
 import java.sql.Timestamp;
 
 public class TestBean {
-    private Long testKey;
+    @Id private Long testKey;
     private long someLong;
     private String someString;
     private Timestamp someDtm;
