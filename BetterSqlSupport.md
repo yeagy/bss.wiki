@@ -13,7 +13,7 @@ assertThat(key, not(equalTo(0)));
 
 String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
 TestBean bean = sqlSupport.query(connection, select, ps -> ps.setLong("test_key", key),
-                (rs, i) -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")));
+                rs -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")));
 assertThat(bean.getSomeString(), equalTo("test string"));
 
 String update = "UPDATE test_bean SET some_long = :some_long, some_string = :some_string, some_dtm = :some_dtm WHERE test_key = :test_key";
@@ -42,7 +42,7 @@ assertThat(key, not(equalTo(0)));
 
 String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
 TestBean bean = sqlSupport.builder(select).statementBinding(ps -> ps.setLong("test_key", key))
-    .resultMapping(rs  -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")))
+    .resultMapping(rs -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")))
     .executeQuery(connection);
 assertNotNull(bean);
 ```
