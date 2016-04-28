@@ -1,7 +1,7 @@
 ##### ORM Simplified
-BSS includes a joinless ORM, the anti-JPA. This will not prescribe your object structure, your caching layer(s), your transaction strategies, or lock you into any kind of framework. It can work on vanilla POJO's if a simple convention is followed. Annotations can be used to stray from convention.
+BSS includes a joinless ORM, the anti-JPA. This will not prescribe your object structure, your caching layer(s), your transaction strategies, or lock you into any kind of framework. It requires only a single primary key annotation if a simple convention is followed. More annotations can be used to stray from convention.
 
-**Convention -> Table is in lower_snake_case, POJO in CamelCase. Primary Key is first/top field. Zero-parameter constructor. Primitive fields are non-null columns. Transient fields ignored.**
+**Convention -> Table is in lower_snake_case, POJO in CamelCase. Zero-parameter constructor. Primitive fields are non-null columns. Transient fields ignored.**
 
 BetterSqlMapper usage:
 ``` java
@@ -50,7 +50,7 @@ Example POJO:
 import java.sql.Timestamp;
 
 public class TestBean {
-    private Long testKey;
+    @Id private Long testKey;
     private long someLong;
     private String someString;
     private Timestamp someDtm;
