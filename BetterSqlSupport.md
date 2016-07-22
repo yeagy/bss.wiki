@@ -33,7 +33,8 @@ assertThat(rowsDeleted, equalTo(1));
 Additional cascading builder API for added flexibility.
 ```java
 String insert = "INSERT INTO test_bean (some_long, some_string, some_dtm) VALUES (:some_long, :some_string, :some_dtm)";
-Long key = sqlSupport.builder(insert).statementBinding(ps -> {
+Long key = sqlSupport.builder(insert)
+    .statementBinding(ps -> {
         ps.setLong("some_long", Long.MAX_VALUE);
         ps.setString("some_string", "test string");
         ps.setTimestamp("some_dtm", Instant.now());
@@ -41,7 +42,8 @@ Long key = sqlSupport.builder(insert).statementBinding(ps -> {
 assertThat(key, not(equalTo(0)));
 
 String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
-TestBean bean = sqlSupport.builder(select).statementBinding(ps -> ps.setLong("test_key", key))
+TestBean bean = sqlSupport.builder(select)
+    .statementBinding(ps -> ps.setLong("test_key", key))
     .resultMapping(rs -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")))
     .executeQuery(connection);
 assertNotNull(bean);
