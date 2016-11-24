@@ -1,5 +1,5 @@
 #####:named parameters!!
-BPS still supports standard positional ? parameters as well. In fact, BPS can handle a mixture of both styles!
+BPS still supports standard positional ? parameters as well.
 ```java
 String select = "SELECT * FROM test_bean WHERE test_key = :key";
 try(BetterPreparedStatement bps = BetterPreparedStatement.create(connection, select)){
