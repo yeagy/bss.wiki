@@ -34,18 +34,18 @@ Additional cascading builder API for added flexibility.
 ```java
 String insert = "INSERT INTO test_bean (some_long, some_string, some_dtm) VALUES (:some_long, :some_string, :some_dtm)";
 Long key = sqlSupport.builder(insert)
-    .statementBinding(ps -> {
+    .bind(ps -> {
         ps.setLong("some_long", Long.MAX_VALUE);
         ps.setString("some_string", "test string");
         ps.setTimestamp("some_dtm", Instant.now());
-    }).executeInsert(connection);
+    }).insert(connection);
 assertThat(key, not(equalTo(0)));
 
 String select = "SELECT * FROM test_bean WHERE test_key = :test_key";
 TestBean bean = sqlSupport.builder(select)
-    .statementBinding(ps -> ps.setLong("test_key", key))
-    .resultMapping(rs -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")))
-    .executeQuery(connection);
+    .bind(ps -> ps.setLong("test_key", key))
+    .mapResult(rs -> new TestBean(rs.getLong("test_key"), rs.getLong("some_long"), rs.getString("some_string"), rs.getTimestamp("some_dtm")))
+    .query(connection);
 assertNotNull(bean);
 ```
 Example table (postgres syntax):
